@@ -12,6 +12,7 @@
 / {
     behaviors {
         // Tap-Dance для клавиши M: 1 нажатие = M, 2 нажатия = Ъ (])
+
         td_m: tap_dance_m {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
@@ -24,6 +25,7 @@
         compatible = "zmk,combos";
 
         // Комбо Q+E (позиции 0 и 2) только для базового слоя -> Win + Space
+
         combo_lang {
             timeout-ms = <50>;
             key-positions = <0 2>;
@@ -38,56 +40,63 @@
         // ==========================================
         // Layer 0 (BASE)
         // ==========================================
-        base_layer {
-            display-name = "BASE";
+
+        qwerty {
+            display-name = "QWERTY";
             bindings = <
-               &kp Q  &kp W  &kp E     &kp R     &kp T                                &kp Y      &kp U       &kp I      &kp O    &kp P
-&kp LSHFT      &kp A  &kp S  &kp D     &kp F     &kp G                                &kp H      &kp J       &kp K      &kp L    &kp SEMICOLON  &kp LEFT_BRACKET
-&mt LCTRL ESC  &kp Z  &kp X  &kp C     &kp V     &kp B      &kp C_MUTE   &kp C_PP     &kp N      &td_m       &kp COMMA  &kp DOT  &kp SLASH      &kp SQT
-                             &kp LALT  &kp LGUI  &lt 2 SPACE  &lt 1 TAB    &mo 2        &kp ENTER  &lt 3 BSPC  &kp DEL
+               &kp Q  &kp W  &kp E     &kp R     &kp T                              &kp Y      &kp U       &kp I      &kp O    &kp P
+&kp LSHFT      &kp A  &kp S  &kp D     &kp F     &kp G                              &kp H      &kp J       &kp K      &kp L    &kp SEMICOLON  &kp LEFT_BRACKET
+&mt LCTRL ESC  &kp Z  &kp X  &kp C     &kp V     &kp B        &kp C_MUTE  &kp C_PP  &kp N      &td_m       &kp COMMA  &kp DOT  &kp SLASH      &kp SQT
+                             &kp LALT  &kp LGUI  &lt 2 SPACE  &lt 1 TAB   &mo 2     &kp ENTER  &lt 3 BSPC  &kp DEL
             >;
 
             // Левый энкодер: громкость | Правый энкодер: треки (направления инвертированы)
+
             sensor-bindings = <&inc_dec_cp C_VOL_UP C_VOL_DN &inc_dec_cp C_PREV C_NEXT>;
         };
 
         // ==========================================
         // Layer 1 (SYMBOLS)
         // ==========================================
+
         lower_layer {
             display-name = "SYMBOLS";
             bindings = <
-           &kp NUMBER_8           &kp LS(NUMBER_7)  &kp LS(NUMBER_8)  &kp LS(NUMBER_9)  &kp LESS_THAN                  &none     &kp UP_ARROW  &none            &none          &kp DEL
-&kp PLUS   &kp RIGHT_PARENTHESIS  &kp LS(NUMBER_4)  &kp LS(NUMBER_5)  &kp LS(NUMBER_6)  &kp DOT                        &kp LEFT  &kp DOWN      &kp RIGHT_ARROW  &kp RIGHT_ALT  &kp RGUI   &none
-&kp UNDER  &kp PIPE               &kp LS(NUMBER_1)  &kp LS(NUMBER_2)  &kp LS(NUMBER_3)  &kp SLASH      &trans  &trans  &none     &none         &kp COMMA        &kp DOT        &kp SLASH  &kp BSLH
-                                                    &trans            &trans            &trans         &trans  &trans  &trans    &trans        &trans
+           &kp NUMBER_8           &kp LS(NUMBER_7)  &kp LS(NUMBER_8)  &kp LS(NUMBER_9)  &kp LESS_THAN                  &none     &none     &none         &none            &kp DEL
+&kp PLUS   &kp RIGHT_PARENTHESIS  &kp LS(NUMBER_4)  &kp LS(NUMBER_5)  &kp LS(NUMBER_6)  &kp DOT                        &kp LEFT  &kp DOWN  &kp UP_ARROW  &kp RIGHT_ARROW  &kp RGUI   &none
+&kp UNDER  &kp PIPE               &kp LS(NUMBER_1)  &kp LS(NUMBER_2)  &kp LS(NUMBER_3)  &kp SLASH      &trans  &trans  &none     &none     &kp COMMA     &kp DOT          &kp SLASH  &kp BSLH
+                                                    &trans            &trans            &trans         &trans  &trans  &trans    &trans    &trans
             >;
 
             // Правый энкодер: каретка влево/вправо
+
             sensor-bindings = <&inc_dec_cp C_VOL_UP C_VOL_DN &inc_dec_cp LEFT RIGHT>;
         };
 
         // ==========================================
         // Layer 2 (NUMBERS)
         // ==========================================
+
         raise_layer {
             display-name = "NUMBERS";
             bindings = <
-           &kp LSHFT  &kp N7        &kp N8        &kp N9        &kp RPAR                     &kp KP_N7       &kp UP_ARROW  &kp KP_N9        &kp KP_PLUS      &kp KP_MINUS
-&kp LSHFT  &kp N0     &kp NUMBER_4  &kp N5        &kp NUMBER_6  &kp EXCL                     &kp LEFT_ARROW  &kp DOWN      &kp RIGHT_ARROW  &kp KP_MULTIPLY  &kp KP_DIVIDE  &kp LSHFT
-&kp DLLR   &kp EXCL   &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp DOT   &trans  &kp KP_N1  &kp KP_N2       &kp KP_N3     &kp KP_N0        &kp KP_DOT       &trans         &trans
-                                    &trans        &trans        &trans    &trans  &trans     &trans          &trans        &trans
+           &kp LSHFT  &kp N7        &kp N8        &kp N9        &kp RPAR                     &kp KP_N7       &none      &kp KP_N9     &kp KP_PLUS      &kp KP_MINUS
+&kp LSHFT  &kp N0     &kp NUMBER_4  &kp N5        &kp NUMBER_6  &kp EXCL                     &kp LEFT_ARROW  &kp DOWN   &kp UP_ARROW  &kp RIGHT_ARROW  &kp KP_DIVIDE  &kp LSHFT
+&kp DLLR   &kp EXCL   &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp DOT   &trans  &kp KP_N1  &kp KP_N2       &kp KP_N3  &kp KP_N0     &kp KP_DOT       &trans         &trans
+                                    &trans        &trans        &trans    &trans  &trans     &trans          &trans     &trans
             >;
 
             // Правый энкодер: каретка влево/вправо
+
             sensor-bindings = <&inc_dec_cp C_VOL_UP C_VOL_DN &inc_dec_cp LEFT RIGHT>;
         };
 
         // ==========================================
         // Layer 3 (ADJUST)
         // ==========================================
+
         adjust_layer {
-            display-name = "ADJUST";
+            display-name = "F keys";
             bindings = <
            &kp F12  &kp F7  &kp F8  &kp F9  &kp PSCRN                        &trans  &trans  &trans     &trans     &trans
 &kp CLCK   &kp F11  &kp F4  &kp F5  &kp F6  &kp SLCK                         &trans  &trans  &kp RSHFT  &kp RCTRL  &kp LALT  &kp RGUI
@@ -96,14 +105,16 @@
             >;
 
             // Правый энкодер: каретка влево/вправо
+
             sensor-bindings = <&inc_dec_cp C_VOL_UP C_VOL_DN &inc_dec_cp LEFT RIGHT>;
         };
 
         // ==========================================
         // Layer 4 (EXTRA)
         // ==========================================
+
         extra_layer {
-            display-name = "EXTRA";
+            display-name = "BT and etc";
             bindings = <
            &bt BT_CLR  &trans      &trans      &trans      &ext_power EP_TOG                  &trans  &trans  &trans  &trans  &none
 &none      &none       &bt BT_PRV  &bt BT_PRV  &bt BT_NXT  &trans                             &trans  &trans  &trans  &none   &trans  &trans
@@ -112,7 +123,17 @@
             >;
 
             // Правый энкодер: каретка влево/вправо
+
             sensor-bindings = <&inc_dec_cp C_VOL_UP C_VOL_DN &inc_dec_cp LEFT RIGHT>;
+        };
+
+        layer_5 {
+            bindings = <
+        &kp M     &kp E     &kp F   &kp SEMI  &kp DOT                  &kp U   &kp COMMA  &kp H   &kp K  &kp LBKT
+&trans  &kp B     &kp T     &kp J   &kp R     &kp Z                    &kp V   &kp N      &kp C   &kp Y  &kp P     &trans
+&trans  &kp RBKT  &kp APOS  &kp S   &kp G     &kp Q    &trans  &trans  &kp L   &kp D      &kp X   &kp I  &kp W     &trans
+                            &trans  &trans    &trans   &trans  &trans  &trans  &trans     &trans
+            >;
         };
     };
 };
